@@ -1,0 +1,45 @@
+{
+	"Name": "Neo Infobar",
+	"Description": "Show your own text or picture on the Stream Deck Neo's infobar",
+	"Author": "Mokatai",
+	"Version": "1.0.0",
+	"URL": "https://github.com/mokataiofficial/neo-infobar",
+	"CodePath": "plugin.html",
+	"Icon": "icons/plugin",
+	"Category": "Neo Infobar",
+	"CategoryIcon": "icons/category",
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "10.11"
+		},
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		},
+		{
+			"Platform": "linux"
+		}
+	],
+	"Actions": [
+		{
+			"Icon": "icons/text",
+			"Name": "Text",
+			"States": [{ "Image": "icons/blank" }],
+			"Controllers": ["Infobar"],
+			"SupportedInMultiActions": false,
+			"Tooltip": "Display text on the infobar",
+			"UUID": "io.mokatai.infobar.text"
+		},
+		{
+			"Icon": "icons/image",
+			"Name": "Image",
+			"States": [{ "Image": "icons/blank", "ShowTitle": false }],
+			"Controllers": ["Infobar"],
+			"SupportedInMultiActions": false,
+			"Tooltip": "Display an image on the infobar",
+			"UUID": "io.mokatai.infobar.image",
+			"PropertyInspectorPath": "propertyInspector/image.html"
+		}
+	]
+}

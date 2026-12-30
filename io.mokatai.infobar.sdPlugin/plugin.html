@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Neo Infobar</title>
+		<script>
+			// Both actions are display-only. The only work the plugin does is pass a picture
+			// positioned in the Image action's property inspector on to the device.
+			const IMAGE_ACTION = "io.mokatai.infobar.image";
+
+			function connectElgatoStreamDeckSocket(inPort, inPluginUUID, inRegisterEvent) {
+				const websocket = new WebSocket("ws://127.0.0.1:" + inPort);
+
+				websocket.onopen = () => {
+					websocket.send(JSON.stringify({ event: inRegisterEvent, uuid: inPluginUUID }));
+				};
+
+				websocket.onmessage = (message) => {
+					const data = JSON.parse(message.data);
+					if (data.event != "sendToPlugin" || data.action != IMAGE_ACTION) return;
+					websocket.send(
+						JSON.stringify({
+							event: "setImage",
+							context: data.context,
+							// A null image restores the action's blank default.
+							payload: { image: data.payload.image ?? null },
+						}),
+					);
+				};
+			}
+		</script>
+	</head>
+	<body></body>
+</html>
